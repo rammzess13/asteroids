@@ -1,9 +1,15 @@
 import pygame
 from constants import *
+from player import Player
 
 def main():
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    clock = pygame.time.Clock()
+
+    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+
+    dt = 0
 
     while True:
         screen.fill((0, 0, 0))  # Clear the screen with black
@@ -12,6 +18,10 @@ def main():
             if event.type == pygame.QUIT:
                 return
 
+        dt += clock.tick(60) / 1000.0  # Update dt with time since last frame
+
+        player.update(dt)
+        player.draw(screen)
         pygame.display.flip()
 
 if __name__ == "__main__":
